@@ -1,0 +1,224 @@
+{
+  "folders": [
+    { "name": "🔵 ukoo-api",   "path": "." },
+    { "name": "🟢 ukoo-site",  "path": "../ukoo-site" },
+    { "name": "🔵 kabila-api", "path": "../../kabila/kabila-api" }
+  ],
+  "settings": {
+    // ── File explorer excludes ────────────────────────────────────────────
+    "files.exclude": {
+      // Python
+      "**/__pycache__": true,
+      "**/.venv": true,
+      "**/*.pyc": true,
+      "**/.mypy_cache": true,
+      "**/.pytest_cache": true,
+      "**/.ruff_cache": true,
+      "**/staticfiles": true,
+      // Next.js
+      "**/node_modules": true,
+      "**/.next": true,
+      "**/dist": true,
+      "**/.cache": true
+    },
+    // ── Search excludes ───────────────────────────────────────────────────
+    "search.exclude": {
+      "**/__pycache__": true,
+      "**/.venv": true,
+      "**/*.pyc": true,
+      "**/node_modules": true,
+      "**/.next": true,
+      "**/dist": true,
+      "**/migrations": false,
+      "**/staticfiles": true,
+      "**/package-lock.json": true,
+      "**/yarn.lock": true
+    },
+    // ── File watcher excludes ─────────────────────────────────────────────
+    "files.watcherExclude": {
+      "**/.venv/**": true,
+      "**/__pycache__/**": true,
+      "**/.pytest_cache/**": true,
+      "**/node_modules/**": true,
+      "**/.next/**": true,
+      "**/staticfiles/**": true
+    },
+    // ── Python (ukoo-api + kabila-api) ────────────────────────────────────
+    "python.defaultInterpreterPath": "/home/ceddy/projects/imaratech/ukoo/ukoo-api/.venv/bin/python",
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.indexing": true,
+    "python.analysis.packageIndexDepths": [
+      { "name": "django",         "depth": 2 },
+      { "name": "rest_framework", "depth": 2 },
+      { "name": "celery",         "depth": 1 }
+    ],
+    // ── TypeScript (ukoo-site) ────────────────────────────────────────────
+    "typescript.preferences.importModuleSpecifier": "relative",
+    "typescript.tsserver.maxTsServerMemory": 2048,
+    // ── Editor ────────────────────────────────────────────────────────────
+    "editor.formatOnSave": true,
+    "editor.tabSize": 2,
+    "editor.rulers": [88, 100],
+    "[python]": {
+      "editor.defaultFormatter": "ms-python.black-formatter",
+      "editor.tabSize": 4
+    },
+    "[typescript]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.tabSize": 2
+    },
+    "[typescriptreact]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode",
+      "editor.tabSize": 2
+    },
+    "[css]": {
+      "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    // ── Git ───────────────────────────────────────────────────────────────
+    "git.openRepositoryInParentFolders": "always",
+    "git.decorations.enabled": true
+  },
+  "extensions": {
+    "recommendations": [
+      // Python
+      "ms-python.python",
+      "ms-python.black-formatter",
+      "ms-python.pylint",
+      "ms-python.vscode-pylance",
+      "batisteo.vscode-django",
+      // TypeScript / Next.js
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "bradlc.vscode-tailwindcss",
+      // General
+      "eamodio.gitlens",
+      "humao.rest-client",
+      "streetsidesoftware.code-spell-checker"
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "ukoo-api: runserver",
+        "type": "shell",
+        "command": "source .venv/bin/activate && python manage.py runserver",
+        "options": {
+          "cwd": "/home/ceddy/projects/imaratech/ukoo/ukoo-api"
+        },
+        "group": "build",
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always",
+          "group": "servers"
+        },
+        "isBackground": true
+      },
+      {
+        "label": "ukoo-site: dev",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": {
+          "cwd": "/home/ceddy/projects/imaratech/ukoo/ukoo-site"
+        },
+        "group": "build",
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always",
+          "group": "servers"
+        },
+        "isBackground": true
+      },
+      {
+        "label": "kabila-api: runserver",
+        "type": "shell",
+        "command": "source .venv/bin/activate && python manage.py runserver 8001",
+        "options": {
+          "cwd": "/home/ceddy/projects/imaratech/kabila/kabila-api"
+        },
+        "group": "build",
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always",
+          "group": "servers"
+        },
+        "isBackground": true
+      },
+      {
+        "label": "🚀 Start Ukoo (all servers)",
+        "dependsOn": [
+          "ukoo-api: runserver",
+          "ukoo-site: dev",
+          "kabila-api: runserver"
+        ],
+        "dependsOrder": "parallel",
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "presentation": {
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "ukoo-api: test",
+        "type": "shell",
+        "command": "source .venv/bin/activate && python manage.py test genealogy.tests",
+        "options": {
+          "cwd": "/home/ceddy/projects/imaratech/ukoo/ukoo-api"
+        },
+        "group": {
+          "kind": "test",
+          "isDefault": true
+        },
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "kabila-api: test",
+        "type": "shell",
+        "command": "source .venv/bin/activate && python manage.py test kabila.tests",
+        "options": {
+          "cwd": "/home/ceddy/projects/imaratech/kabila/kabila-api"
+        },
+        "group": "test",
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always"
+        }
+      },
+      {
+        "label": "ukoo-api: migrate",
+        "type": "shell",
+        "command": "source .venv/bin/activate && python manage.py migrate",
+        "options": {
+          "cwd": "/home/ceddy/projects/imaratech/ukoo/ukoo-api"
+        },
+        "group": "build",
+        "presentation": {
+          "panel": "dedicated",
+          "reveal": "always"
+        }
+      }
+    ]
+  },
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "ukoo-api: Django debugger",
+        "type": "debugpy",
+        "request": "launch",
+        "program": "/home/ceddy/projects/imaratech/ukoo/ukoo-api/manage.py",
+        "args": ["runserver", "--noreload"],
+        "django": true,
+        "cwd": "/home/ceddy/projects/imaratech/ukoo/ukoo-api",
+        "env": {
+          "PYTHONPATH": "/home/ceddy/projects/imaratech/ukoo/ukoo-api"
+        }
+      }
+    ]
+  }
+}
